@@ -1,21 +1,3 @@
-/**
- * Menus and popovers open and close with motion: each grows from a pill the size of the button that
- * opened it, in its own corner nearest that button, on a spring, what's in it coming in as it grows;
- * closing, it's drawn quickly back into that corner, fading as it goes. Its corners stay as round as
- * they should at every size.
- *
- * Nothing in the components changes: they look and behave as Espresso made them. This watches the page
- * for one of their popups opening (a dropdown menu's or its submenu's, a popover's: the emoji picker
- * and the editor's toolbar are among them) and moves it. Its button is the one whose `aria-controls`
- * names it; one opened without a button to be seen (by a right-click) isn't moved, and keeps
- * Espresso's own fade.
- *
- * Start it once, as the app starts: `morphPopups()`.
- *
- * Everything that moves is a transform or an opacity, so the browser runs it off the main thread and
- * it stays smooth. With reduced motion, nothing moves.
- */
-
 const SELECTOR =
   "[data-slot=dropdown-menu-content], [data-slot=dropdown-menu-sub-content], [data-slot=popover-content], [data-slot=emoji-picker-content]"
 
@@ -157,6 +139,23 @@ function closing(popup: HTMLElement) {
   })
 }
 
+/**
+ * Menus and popovers open and close with motion: each grows from a pill the size of the button that
+ * opened it, in its own corner nearest that button, on a spring, what's in it coming in as it grows;
+ * closing, it's drawn quickly back into that corner, fading as it goes. Its corners stay as round as
+ * they should at every size.
+ *
+ * Nothing in the components changes: they look and behave as Espresso made them. This watches the page
+ * for one of their popups opening (a dropdown menu's or its submenu's, a popover's: the emoji picker
+ * and the editor's toolbar are among them) and moves it. Its button is the one whose `aria-controls`
+ * names it; one opened without a button to be seen (by a right-click) isn't moved, and keeps
+ * Espresso's own fade.
+ *
+ * Start it once, as the app starts: `morphPopups()`.
+ *
+ * Everything that moves is a transform or an opacity, so the browser runs it off the main thread and
+ * it stays smooth. With reduced motion, nothing moves.
+ */
 export function morphPopups() {
   const popups = (node: Element) =>
     [
