@@ -23,4 +23,10 @@ In the app's `components.json`:
 }
 ```
 
-Then `npx shadcn@latest add @espresso-suite/smooth-height`.
+Then add what's wanted:
+
+- `npx shadcn@latest add @espresso-suite/smooth-height`: a box whose height eases to fit its content.
+- `npx shadcn@latest add @espresso-suite/morph-popups`: menus, submenus, popovers and the emoji
+  picker grow from their button and close back into it. It lands in `lib/morph-popups.ts`; call
+  `morphPopups()` once where the app starts. It finds Espresso's popups by their `data-slot` names, so
+  if Espresso renames one, that popup simply opens with its own fade again.
