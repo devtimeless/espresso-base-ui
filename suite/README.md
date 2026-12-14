@@ -19,7 +19,7 @@ In the app's `components.json`:
 
 ```json
 "registries": {
-  "@espresso-suite": "https://raw.githubusercontent.com/devtimeless/espresso-base-ui/main/public/r/suite/{name}.json"
+  "@espresso-suite": "https://raw.githubusercontent.com/devtimeless/espresso-base-ui/refs/heads/main/public/r/suite/{name}.json"
 }
 ```
 
