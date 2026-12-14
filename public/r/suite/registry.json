@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "espresso-suite",
+  "homepage": "https://github.com/devtimeless/espresso-base-ui",
+  "items": [
+    {
+      "name": "smooth-height",
+      "type": "registry:component",
+      "title": "Smooth height",
+      "description": "A box whose height eases to fit its content as it grows or shrinks.",
+      "files": [
+        {
+          "path": "suite/smooth-height/smooth-height.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

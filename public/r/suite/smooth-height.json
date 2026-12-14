@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smooth-height",
+  "title": "Smooth height",
+  "description": "A box whose height eases to fit its content as it grows or shrinks.",
+  "files": [
+    {
+      "path": "suite/smooth-height/smooth-height.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * A box whose height eases to fit what's in it, as what's in it grows or shrinks.\n * With `fill`, it stops easing and fills the space it's given instead (a flex column's rest).\n */\nfunction SmoothHeight({\n  fill = false,\n  className,\n  children,\n}: {\n  fill?: boolean\n  className?: string\n  children: React.ReactNode\n}) {\n  const inner = React.useRef<HTMLDivElement>(null)\n  const [height, setHeight] = React.useState<number>()\n\n  React.useLayoutEffect(() => {\n    const el = inner.current\n    if (fill || !el) return setHeight(undefined)\n    const measure = () => setHeight(el.offsetHeight)\n    measure()\n    const observer = new ResizeObserver(measure)\n    observer.observe(el)\n    return () => observer.disconnect()\n  }, [fill])\n\n  return (\n    <div\n      data-slot=\"smooth-height\"\n      className={cn(\n        \"flex flex-col\",\n        fill\n          ? \"min-h-0 flex-1\"\n          : \"shrink-0 overflow-hidden transition-[height] duration-300 ease-out motion-reduce:transition-none\",\n        className\n      )}\n      style={fill ? undefined : { height }}\n    >\n      <div ref={inner} className={cn(\"flex flex-col\", fill && \"min-h-0 flex-1\")}>\n        {children}\n      </div>\n    </div>\n  )\n}\n\nexport { SmoothHeight }\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}
